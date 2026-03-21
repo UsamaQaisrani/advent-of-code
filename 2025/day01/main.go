@@ -1,16 +1,17 @@
 package main
+
 import (
 	"fmt"
 	"os"
-	"strings"
 	"strconv"
+	"strings"
 )
 
 func abs(a int) int {
-    if a >= 0 {
-        return a
-    }
-    return -a
+	if a >= 0 {
+		return a
+	}
+	return -a
 }
 
 func main() {
@@ -55,10 +56,10 @@ func partOne(input []string) (int, error) {
 
 		if direction == "L" {
 			distance *= -1
-		} 
+		}
 
 		newPosition := (currPosition + distance) % 100
-		
+
 		if newPosition < 0 {
 			currPosition = 100 + newPosition
 		} else if newPosition >= 100 {
