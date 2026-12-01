@@ -16,6 +16,9 @@ fn main() {
 
     let part_one_ans: u64 = part_one(&input);
     println!("Part One: {}", part_one_ans);
+
+    let part_two_ans: u64 = part_two(&input);
+    println!("Part Two: {}", part_two_ans);
 }
 
 fn part_one(input: &[u64]) -> u64 {
@@ -34,6 +37,34 @@ fn part_one(input: &[u64]) -> u64 {
     let mut count = 0;
 
     for list in bucket.iter().rev() {
+        for num in list {
+            product *= num;
+            count += 1
+        }
+        if count >= 3 {
+            return product;
+        }
+    }
+
+    product
+}
+
+fn part_two(input: &[u64]) -> u64 {
+    let mut freq: HashMap<u64, u64> = HashMap::new();
+    for num in input {
+        *freq.entry(*num).or_insert(0) += 1;
+    }
+    let num_count = freq.keys().len();
+    let mut bucket: Vec<Vec<u64>> = vec![vec![]; num_count + 1];
+
+    for (key, val) in freq {
+        bucket[val as usize].push(key);
+    }
+
+    let mut product = 1;
+    let mut count = 0;
+
+    for list in bucket {
         for num in list {
             product *= num;
             count += 1
