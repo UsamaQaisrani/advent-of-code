@@ -29,7 +29,7 @@ go.work.sum
 # ==========================================
 
 # Build directory
-/target/
+target/
 
 # Cargo lock file
 # Keep Cargo.lock for applications and binaries.
