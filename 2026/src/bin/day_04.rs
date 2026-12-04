@@ -15,6 +15,9 @@ fn main() {
 
     let part_one = part_one(&input);
     println!("Part One: {}", part_one);
+
+    let part_two = part_two(&input);
+    println!("Part Two: {}", part_two);
 }
 
 fn part_one(input: &[Vec<char>]) -> i64 {
@@ -59,6 +62,14 @@ fn fits(p: usize, line: &[char]) -> bool {
     true
 }
 
-fn part_two() -> i64 {
-    todo!()
+fn part_two(input: &[Vec<char>]) -> i64 {
+    let line: Vec<char> = input.iter().flatten().copied().collect();
+
+    for p in 1..=line.len() {
+        if fits(p, &line) {
+            return p as i64;
+        }
+    }
+
+    0
 }
